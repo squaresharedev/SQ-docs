@@ -318,9 +318,8 @@ facts from the official sources named here (each page also carries a
 
 ## 14. Page designs, custom code and labels on phones (verified 2026-12-25)
 
-**Live since 2026-12-28.** The four new pages in each language are still
-`draft: true`: a person reads them, and a native speaker the Czech, before both
-languages of a page are published together. The app links to two of these pages in
+**Live since 2026-12-28.** The four new pages in each language were
+published the same day. The app links to two of these pages in
 each language (`HELP_PAGES` in `src/lib/site.ts`: `custom-code` and
 `page-designs`, Czech `vlastni-kod` and `navrhy-stranky`; Czech for Czech and
 Slovak dashboards, English for the rest). Moving one needs a redirect.
