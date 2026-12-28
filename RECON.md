@@ -163,7 +163,7 @@ code value. TODO(adrian) confirms it.
 
 - Designer at `/storefront/<id>`. Sample at `/storefront/sample` (nothing saved).
 - Grid only. Free placement ("freeform") is a future plan feature with no UI.
-- No templates (page designs, section 14, replace this once they ship). Three "Looks" (Minimal, Classic, Bold) set colours, font,
+- Page designs: section 14. Three "Looks" (Minimal, Classic, Bold) set colours, font,
   corners, spacing and tile content in one go.
 - Confirmed settings: Upload a font (WOFF2, WOFF, TTF or OTF, up to 2 MB);
   colours (background, accent, text, shape fill and border); Rotation (-180 to
@@ -202,8 +202,7 @@ code value. TODO(adrian) confirms it.
 
 ## 11. Not shipped (future tense only)
 
-Freeform editor mode, templates (page designs, section 14, are built and
-waiting to ship), hosted storefronts on app.squareshare.eu,
+Freeform editor mode, hosted storefronts on app.squareshare.eu,
 discovery feed or marketplace, more widgets (email signup, reservations or
 booking, availability calendar), WordPress and Wix plugins, Square Share
 checkout through Stripe (built, switched off).
@@ -319,10 +318,9 @@ facts from the official sources named here (each page also carries a
 
 ## 14. Page designs, custom code and labels on phones (verified 2026-12-25)
 
-**Not live yet.** Built on the Store branch `feature/storefront-designs-and-code`.
-The four new pages in each language are `draft: true`, and the edits to existing
-pages describe the feature in the present tense, so all of it goes live together
-with that branch and never before it. The app links to two of these pages in
+**Live since 2026-12-28.** The four new pages in each language are still
+`draft: true`: a person reads them, and a native speaker the Czech, before both
+languages of a page are published together. The app links to two of these pages in
 each language (`HELP_PAGES` in `src/lib/site.ts`: `custom-code` and
 `page-designs`, Czech `vlastni-kod` and `navrhy-stranky`; Czech for Czech and
 Slovak dashboards, English for the rest). Moving one needs a redirect.
@@ -364,5 +362,5 @@ Slovak dashboards, English for the rest). Moving one needs a redirect.
   frame on 2026-12-25. Test them again there after any edit.
 - **Labels on phones** (`ProductTileContent.tsx`): a name or price set to show
   on hover always shows on a touch screen, and in the designer's Mobile
-  preview. This changes live storefronts the
-  day the branch ships.
+  preview. Live storefronts changed with it
+  on 2026-12-28.
