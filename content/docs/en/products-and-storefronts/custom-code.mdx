@@ -1,0 +1,194 @@
+---
+title: How do I add custom code or an animation to my storefront?
+navTitle: "Custom code"
+description: "In the designer, open Shapes, All shapes, Custom code and click Add custom code. Paste HTML, CSS or JavaScript, upload a file, or change a ready example."
+translationKey: custom-code
+lastUpdated: 2026-12-25
+draft: true
+---
+
+<AnswerBlock>
+
+In the storefront designer, click Shapes, then All shapes, open Custom code and click Add custom code. Paste your own HTML, CSS or JavaScript, upload a file, or start from a ready example. It runs sealed off in the buyer's browser, so it cannot reach your account, your page or the internet.
+
+</AnswerBlock>
+
+## Do I need to know how to code?
+
+No. You can use it at three levels:
+
+- **Use an example as it is.** A spinning badge, a soft glow or moving dots, in your own colours.
+- **Change the words in an example.** Find the text in the code box and type over it.
+- **Bring your own.** Write it, or ask an AI assistant to. [Custom code examples](/en/products-and-storefronts/custom-code-examples) has a prompt to copy.
+
+If you only want moving text, a link button or products to swipe through, you do not need code. **Scrolling text**, **Button** and **Carousel** are in the same panel, just above.
+
+## How do I add it?
+
+<Steps>
+
+1. Open your storefront in the designer.
+2. Click **Shapes** in the toolbar, then **All shapes**. A panel opens.
+3. Under **Custom code**, click **Add custom code**.
+4. A spinning badge appears on the canvas, and its settings open. It is an example for you to change.
+5. Type or paste over the code, pick another example, or click **Upload file**.
+6. If the code has a script, click **Run** to try it.
+7. Drag the block where you want it, drag its edges to resize it, and click **Save**.
+
+</Steps>
+
+To see it as buyers do, save, then open your website or the storefront's own page. The arrow icon at the top of the designer, **View page**, opens that page. The icon is there once your seller details are complete and **Show a product page** is on.
+
+Everyone on your team who can edit the storefront can add custom code too.
+
+## Which files can I upload?
+
+| File | What happens to it |
+| --- | --- |
+| `.html`, `.htm`, `.txt` | Used as it is |
+| `.svg` | Used as it is, and drawn as a picture that can move |
+| `.css` | Placed inside a `<style>` tag |
+| `.js` | Placed inside a `<script>` tag |
+
+The file replaces the code in the box. Undo brings the old code back. The file itself is not kept: only its text is, so to change it later, edit the text or upload the file again.
+
+A project made of several files has to become one. Copy the CSS into a `<style>` tag and the JavaScript into a `<script>` tag inside the HTML. A `.zip` cannot be uploaded.
+
+## What do Run and Stop do?
+
+Scripts are paused in the designer, so code that goes wrong can never lock you out of your own storefront. **Run** starts the script in this block so you can try it. **Stop** pauses it again.
+
+- **Buyers always see it running.** Run and Stop only matter to you, in the designer.
+- **Clicks do not reach it in the designer.** There, a click selects the block so you can move it. Buttons, games and anything that follows the mouse only respond on your saved page. To try them before your buyers can, use a second storefront that you have not shared.
+- **Any change to the code pauses it.** Click **Run** again after an edit.
+- **No Run button?** Then the code has no script, and it already looks the way buyers see it. Animations made with CSS move without Run.
+
+## How do I use my storefront's colours?
+
+The five colours under **Theme**, **Palette** are ready to use as CSS variables. When you change a colour there, the code follows.
+
+| Write this | You get |
+| --- | --- |
+| `var(--background)` | **Background**, the colour of the storefront |
+| `var(--text)` | **Text** |
+| `var(--accent)` | **Accent**, used for buttons and headings |
+| `var(--surface)` | **Surface**, the colour of product cards |
+| `var(--muted)` | **Muted**, a soft tone for large areas. Too pale for text |
+
+```html title="A box in your own colours"
+<div style="height: 100%; background: var(--accent); color: var(--background)">
+  Hello
+</div>
+```
+
+The block is transparent until your code gives it a background, so the canvas shows through.
+
+## Can I put it over or behind a product?
+
+Yes. Blocks can overlap, and the **Layer** buttons in the block's settings move it forward or back.
+
+Behind is the safe choice for decoration. A block in front also takes the clicks, across its whole rectangle, even where it is transparent. Buyers then cannot open the product underneath. If you want a badge on a tile, keep its block small and in a corner.
+
+## What can custom code not do?
+
+It is sealed off on purpose. Everything it uses has to be inside the code itself.
+
+| It cannot | Do this instead |
+| --- | --- |
+| Load a library, a web font, a picture, a video or data from an address | Put it inside the code, or see the next rows |
+| Show a photo from your computer | Upload it under **Shapes**, **Uploads** and place it as a picture block |
+| Use your storefront's font, or a font from a link | Name a common font, such as `Georgia, serif`. A font you upload under **Font** is for the rest of the storefront |
+| Open a link | Add a **Button** next to it, or on top of it |
+| Take a payment, with a PayPal or Stripe button | Put the payment link on the product as its purchase link |
+| Send a form, or show a pop-up message | Use your product page, or a link button to a form on your own website |
+| Remember a visitor, with cookies or `localStorage` | Nothing. Each visit starts fresh |
+| Read your products or prices | Use product tiles and carousels, which are always up to date |
+| Change anything outside its own block | Use the settings in the designer |
+| Start a download | Sell or share the file as a product |
+
+The designer tells you as you type. If your code seems to ask for something it cannot have, a note under the code box says so and names up to three of the files.
+
+Links inside your code do nothing when a buyer clicks them. The one exception is a link to a place in the same code, such as `#details`: it scrolls there.
+
+For chat bubbles, analytics, YouTube videos and newsletter forms: these need the internet, so they do not work here. Add them to your own website, next to your storefront.
+
+## Can I put a picture inside the code?
+
+Yes, if it is small. Drawings made with SVG are best: they are sharp at any size and take little room. A photo can be written into the code as a `data:` address, but a photo of ordinary size does not fit in the space there is. Use a picture block for photos.
+
+## How much code can I add?
+
+| Limit | Amount |
+| --- | --- |
+| Custom code blocks on one storefront | Up to 6 |
+| Characters of code on one storefront, all blocks together | Up to 40,000 |
+
+The counter under the code box shows how much this block may still hold. If you go over, the canvas keeps the last version that fitted. Your longer code stays in the box while the block is selected, so shorten it before you click anything else, or keep a copy.
+
+## How does it look on a phone?
+
+The block takes the size you give it, on the desktop and in the phone view. Click **Mobile preview** above the canvas to check. Your code fills the block at any size, so write sizes that follow it: `vmin`, `vw` or `width: 100%` instead of fixed pixels. Inside the block, `100vw` is the width of the block, not of the screen.
+
+If you arrange the phone view yourself, the block's settings also have **On phones**, **Hide on phones**. Use it for an animation that only makes sense on a wide screen.
+
+Phones have no mouse, so do not hide anything important behind a hover effect.
+
+## Why does it stand still on some computers?
+
+Some people switch animations off in their computer or phone settings, often because movement makes them unwell. CSS animations in your code then stop by themselves, for them only. If it stands still for you, check that setting: **Animation effects** on Windows, **Reduce motion** on Mac and iPhone, **Remove animations** on Android.
+
+## Is it safe?
+
+Yes, for you and for your buyers.
+
+- **It never runs on a server.** SquareShare stores it as text. It only runs in the browser of the person looking at your storefront.
+- **It runs in a closed box.** It cannot see your account, your orders, the buyer's cookies, your website, or the page around it.
+- **It has no internet.** It cannot send anything anywhere, or fetch anything.
+- **It cannot take the buyer away.** No links, pop-ups, forms or downloads.
+- **It cannot lock you out.** Scripts are paused in the designer, so you can always open the block and take it out.
+
+The seal protects data, not speed. A script with a mistake that never ends can freeze the page for buyers as well, so click **Run** and watch it for a moment before you save.
+
+Only use code you are happy to show. Anyone who can open your storefront can also read its code, as with any web page. Never put a password or a secret key in it.
+
+## Is anything not allowed?
+
+The same rules apply as for the rest of your storefront. Code may not ask buyers for a password, a card number or a sign-in, and may not imitate a checkout, a bank or SquareShare.
+
+An automatic check reads new code while you save, as it does with your texts and pictures. Normally you notice nothing. If the check needs longer, buyers do not see the storefront until it is done, usually a few seconds. If it finds something against the rules, it pauses the whole storefront, not only the block. See [My storefront was stopped because of its code](/en/troubleshooting/custom-code-not-working#my-storefront-was-stopped-because-of-its-code-what-now).
+
+## What do I write under What it shows?
+
+A few words, such as "Spinning new-in badge". Screen readers say them to buyers who cannot see the block. They are not shown on the page.
+
+## Can Google read the words in my code?
+
+Do not count on it. The code is drawn in the visitor's browser, inside its own closed box, and is not part of the page's text. Put words you want people to find in a **Text** block.
+
+## Does it slow my storefront down?
+
+Very little. A block only starts when the buyer scrolls close to it, and nothing has to be downloaded for it. Code that draws a lot, all the time, can make an older phone warm. Try it on a phone before you share your storefront.
+
+## Does it also work on my own website?
+
+Yes. It shows wherever the storefront shows: in the embed on your website and on the storefront's own page. Custom code belongs to the storefront, so it does not appear on product pages or at checkout.
+
+In your list of storefronts, the small picture shows the block's name instead of running it.
+
+## Is it included in my plan?
+
+Yes. Custom code is on every plan, Free included.
+
+## How do I remove it?
+
+Click the block, then **Remove from grid**. Undo brings it back until you leave the designer. Picking a [page design](/en/products-and-storefronts/page-designs) removes it too.
+
+## Key terms
+
+<GlossaryList terms="custom-code block canvas" />
+
+## Related pages
+
+- [What can I build with custom code?](/en/products-and-storefronts/custom-code-examples)
+- [Why is my custom code not working?](/en/troubleshooting/custom-code-not-working)
+- [How do I design my storefront?](/en/products-and-storefronts/design-your-storefront)

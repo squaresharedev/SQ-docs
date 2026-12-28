@@ -1,0 +1,108 @@
+---
+title: Why is my custom code not working?
+navTitle: "Custom code problems"
+description: "Usually the script is paused until you click Run, or the code loads something from the internet, which is blocked. Read the note under the code box."
+translationKey: custom-code-not-working
+lastUpdated: 2026-12-25
+draft: true
+---
+
+<AnswerBlock>
+
+The usual causes are: the script is paused in the designer until you click Run, or the code tries to load a library, font or picture from the internet, which custom code cannot do. Look for a note under the code box first. It names what is blocked. Then work through the table below.
+
+</AnswerBlock>
+
+## What should I check first?
+
+| What you see | Why | Fix |
+| --- | --- | --- |
+| Nothing moves in the designer | Scripts are paused while you edit | Click **Run**. Buyers always see it running |
+| Clicking or pointing at it does nothing in the designer | A click there selects the block | Save, then try it on your website or with **View page** |
+| It moved, then stopped | You changed the code, which pauses it | Click **Run** again |
+| There is no **Run** button | The code has no script, so there is nothing to start | Nothing. It already looks the way buyers see it |
+| The block is empty | The code needs a file from the internet, or has an error | Read the note under the code box, then see below |
+| Code shows as plain text | CSS or JavaScript was pasted without its tag | Put CSS inside `<style>` and `</style>`, JavaScript inside `<script>` and `</script>` |
+| A broken picture | The picture is a file or an address, not part of the code | Use a picture block, or draw it as SVG in the code |
+| The font looks plain | Web fonts cannot load | Use a common font, such as `font-family: Georgia, serif`. Your storefront's own font does not reach the block |
+| A link does nothing | Links out of the block are switched off | Add a **Button** next to it, or on top of it |
+| Buyers cannot open a product near it | The block lies over the tile and takes the clicks, also where it is transparent | Make it smaller, or send it back with the **Layer** buttons |
+| A form does nothing | Forms are switched off, also when JavaScript handles them | Use a `<button>` with a click listener, outside a `<form>` |
+| It is cut off, or has a scroll bar | It is drawn larger than its block | Make the block bigger, or use sizes such as `vmin` and `100%` |
+| It moves for others, not for you | Animations are switched off on your device | Turn them on in your system settings |
+| It works in the designer, not on your page | The change is not saved | Click **Save**, then reload the page |
+| The code you typed is gone | It was over the limit, and you clicked away | Paste it again and shorten it until the counter fits |
+
+## What do the notes under the code box mean?
+
+| Note | What to do |
+| --- | --- |
+| "Can't load here:" and one or more names. "Everything has to be inside the code itself." | The code asks for those files. Take them out, or copy their contents into the code. |
+| "Links, forms and pop-up messages do nothing in custom code." | Remove them. For a link, add a **Button** from the same **Shapes** panel. |
+| "Nothing can be saved in the visitor's browser here" | Remove the lines with `localStorage`, `sessionStorage` or `document.cookie`. The script stops when it reaches them. |
+
+The notes are hints. They read your code, they do not run it. If your code works on your saved storefront, you can ignore them.
+
+## What do the error messages mean?
+
+| Message | Fix |
+| --- | --- |
+| "characters too long, so the last change isn't on the board." | Shorten the code until the message goes away. Pictures written into the code take the most room. |
+| "That kind of file can't go here." | Upload an `.html`, `.svg`, `.css`, `.js` or `.txt` file. Unpack a `.zip` first and put its parts into one file. |
+| "That file is too big." | A storefront holds 40,000 characters of code in all. Remove pictures and libraries from the file. |
+| "A storefront holds up to 6 custom code blocks and 40,000 characters of code in all." | Remove a block, or shorten one, to add another. You see the same message when a copy does not fit. |
+| "Custom code contains unsupported characters." | Something invisible came along when you copied. Paste it into a plain text editor first, then copy it from there. |
+
+## How do I find an error in my script?
+
+<Steps>
+
+1. Save, then open your website, or click the arrow icon at the top of the designer, **View page**.
+2. Open the browser's developer tools: F12 in most browsers, or Cmd+Option+I on a Mac.
+3. Choose the **Console** tab and reload the page.
+4. Look for a red line. It says what went wrong.
+
+</Steps>
+
+A line that mentions "Content Security Policy" means the code tried to load something from the internet. If you had help from an AI assistant, paste the red line back to it and ask for a fix.
+
+One mistake can stop everything: all scripts in a block run together, so an error in the first one stops the rest.
+
+## Why does it not show on my website at all?
+
+If the whole storefront is missing right after you saved, the automatic check may need a little longer. Wait a few seconds and reload. If the dashboard says it is paused, [see below](#my-storefront-was-stopped-because-of-its-code-what-now). Otherwise the code is not the cause. See [Why is my storefront not showing on my website?](/en/troubleshooting/storefront-not-showing)
+
+If only this block is missing, check that you saved, and that it is not hidden on phones under **On phones** in its settings.
+
+## My code froze the page. How do I get it out?
+
+Reload the designer. Scripts never start by themselves there, so you can always select the block and fix the code, or click **Remove from grid**. Then save.
+
+## My storefront was stopped because of its code. What now?
+
+While it is stopped, buyers cannot see the storefront anywhere: not on its own page, not on your website, not through a shared link. Nothing has been deleted, and you can still open it in the designer. What to do depends on what the dashboard says:
+
+| The dashboard says | What to do |
+| --- | --- |
+| **Checking** | Wait a few seconds and reload |
+| **In review** | A person is looking at it. Wait for the decision |
+| **Paused**, by an automatic check | Change what is listed, or remove the block, and save. It is checked again straight away and goes live if it passes. If the check is not sure, it stays hidden until a person decides |
+| **Paused**, by a person | Make the changes listed. It stays hidden until we approve them |
+
+The usual reasons are code that asks buyers for a password or a card number, or that imitates a checkout. Code that is scrambled so nobody can read it can be held back too, so paste the readable version. If you think it is a mistake, ask for a review from the message in your dashboard.
+
+## Still not working?
+
+Email office@squareshare.eu with the name of your storefront, the browser you use and what you expected to see. You can paste the code into the email.
+
+<Buttons>
+
+[Email office@squareshare.eu](mailto:office@squareshare.eu) [Custom code, step by step](/en/products-and-storefronts/custom-code)
+
+</Buttons>
+
+## Related pages
+
+- [How do I add custom code or an animation?](/en/products-and-storefronts/custom-code)
+- [What can I build with custom code?](/en/products-and-storefronts/custom-code-examples)
+- [What does this dashboard error message mean?](/en/troubleshooting/dashboard-error-messages)

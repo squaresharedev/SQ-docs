@@ -146,6 +146,66 @@ export const GLOSSARY = [
     deprecated: { en: [], cs: [] },
   },
   {
+    key: "canvas",
+    en: {
+      term: "Canvas",
+      definition: "The area in the designer where you arrange a storefront. Some messages call it the board. Buyers see what is on it once you save.",
+    },
+    cs: {
+      term: "Plátno",
+      definition: "Plocha v editoru, na které výlohu skládáte. Kupující uvidí, co na ní je, jakmile uložíte.",
+    },
+    deprecated: { en: [], cs: [] },
+  },
+  {
+    key: "block",
+    en: {
+      term: "Block",
+      definition: "One thing on the canvas: a product, a text, a picture, a shape, a button, a carousel, scrolling text or custom code.",
+    },
+    cs: {
+      term: "Blok",
+      definition: "Jedna věc na plátně: produkt, text, obrázek, tvar, tlačítko, karusel, běžící text nebo vlastní kód.",
+    },
+    deprecated: { en: [], cs: [] },
+  },
+  {
+    key: "page-design",
+    en: {
+      term: "Page design",
+      definition: "A ready arrangement of a whole storefront, with layout, colours and fonts, filled with your own products. There are three: Story, Gallery and Market.",
+    },
+    cs: {
+      term: "Návrh stránky",
+      definition: "Hotové uspořádání celé výlohy s rozložením, barvami a písmy, naplněné vašimi produkty. Jsou tři: Příběh, Galerie a Trh.",
+    },
+    deprecated: { en: [], cs: [] },
+  },
+  {
+    key: "look",
+    en: {
+      term: "Look",
+      definition: "Colours, font, corners and spacing for the whole storefront in one step. It moves nothing. There are three: Minimal, Classic and Bold.",
+    },
+    cs: {
+      term: "Vzhled",
+      definition: "Barvy, písmo, rohy a rozestupy pro celou výlohu v jednom kroku. Nic nepřesouvá. Jsou tři: Minimalistický, Klasický a Výrazný.",
+    },
+    deprecated: { en: [], cs: [] },
+  },
+  {
+    key: "custom-code",
+    en: {
+      term: "Custom code",
+      definition: "A block that shows your own HTML, CSS or JavaScript, sealed off from the internet and from the page around it.",
+    },
+    cs: {
+      term: "Vlastní kód",
+      definition: "Blok, který ukazuje vaše vlastní HTML, CSS nebo JavaScript, oddělený od internetu i od okolní stránky.",
+    },
+    deprecated: { en: [], cs: [] },
+  },
+  {
     key: "merchant-of-record",
     en: {
       term: "Merchant of record",

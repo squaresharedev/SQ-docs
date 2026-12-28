@@ -1,15 +1,15 @@
 ---
 title: How do I design my storefront?
 navTitle: "Design a storefront"
-description: "Create a storefront, pick one of three looks, add products to the grid, turn on Show a product page and save. The designer does not save on its own."
+description: "Create a storefront, start from a page design or add products yourself, keep Show a product page on and save. The designer does not save on its own."
 translationKey: design-your-storefront
-lastUpdated: 2026-11-03
+lastUpdated: 2026-12-25
 draft: false
 ---
 
 <AnswerBlock>
 
-Go to Storefront and click New storefront. Pick one of three looks, add your products to the grid with Add product, and drag their edges to resize them. Turn on Show a product page so tiles open each product's page, then save. The designer does not save on its own.
+Go to Storefront and click New storefront. Start with a page design, or add your products yourself with Product in the toolbar and drag their edges to resize them. Keep Show a product page switched on so tiles open each product's page, then save. The designer does not save on its own.
 
 </AnswerBlock>
 
@@ -19,10 +19,10 @@ Go to Storefront and click New storefront. Pick one of three looks, add your pro
 
 1. In the dashboard, open **Storefront** and click **New storefront**. The designer opens.
 2. Give it a name in the **Storefront name** field at the top. Until you do, it is called "Untitled storefront".
-3. Pick a look (see below).
-4. Click **Add product** in the toolbar and choose a product. It lands on the grid as one cell.
+3. Choose how to start. Click **Story**, **Gallery** or **Market** under **Start with a page design** and the whole storefront is arranged for you. Or leave the canvas empty and add products yourself.
+4. Click **Product** in the toolbar and choose a product. It lands on the grid as one cell.
 5. Drag a tile's edges to make it bigger. Repeat for every product you want to show.
-6. Open the **Product page** settings and turn on **Show a product page**.
+6. In the panel on the right, open **Product page** and check that **Show a product page** is on.
 7. Click **Save**, or press Ctrl+S (Cmd+S on a Mac). The dashboard confirms with "Storefront saved."
 
 </Steps>
@@ -37,6 +37,14 @@ If you leave with changes that are not saved, the designer asks "Save your chang
 
 The sample storefront is a designer filled with example products. Try anything there: nothing is saved.
 
+## Should I start with a page design or a look?
+
+A **page design** arranges the whole storefront: layout, colours and fonts, with your products already in place. There are three: Story, Gallery and Market. Use one if you want a finished page to change. See [How do I start my storefront from a page design?](/en/products-and-storefronts/page-designs)
+
+A **look** changes colours, font, corners and spacing, and moves nothing. Use one if you like your layout and want it to feel different.
+
+You can use both: a page design first, a look afterwards.
+
 ## Which look should I pick?
 
 A look sets the colours, font, corners, spacing and what a tile shows, for the whole storefront at once. Your layout, your products and any tile you styled by hand stay as they are, so you can switch looks at any time.
@@ -47,20 +55,43 @@ A look sets the colours, font, corners, spacing and what a tile shows, for the w
 | Classic | Name and price under every picture. |
 | Bold | Price always on the picture, name on hover. |
 
-## What can I change after picking a look?
+On phones and tablets there is no mouse, so nothing can be shown on hover. Names and prices set to show on hover are always shown there.
 
-The settings are grouped like this in the designer:
+Looks are in the **Theme** settings, under **Page designs**.
+
+## What can I change in the settings?
+
+With nothing selected, the panel on the right shows the settings for the whole storefront. If a block is selected, click the **Whole storefront** tab. They are grouped like this:
 
 | Group | What you set there |
 | --- | --- |
-| Theme | Background, accent colour, grid spacing (0 to 32 px) and canvas size |
-| Header | The storefront name and bio shown above the grid |
-| Typography | The font. Upload your own as WOFF2, WOFF, TTF or OTF, up to 2 MB |
-| Product cards | Corner roundness, where the title and price sit, the price tag style |
+| Theme | **Page designs**, **Looks**, the five colours of your **Palette**, the background, **Motion**, grid density (0 to 32 px), canvas size and the phone layout |
+| Header | The store name and bio shown above the grid, a logo and menu links |
+| Font | The font. Upload your own as WOFF2, WOFF, TTF or OTF, up to 2 MB |
+| Product cards | Corner roundness, where the title and price sit, the price tag, and what a card does on hover |
 | Sold out | How products that have run out are shown |
 | Product page | **Show a product page** and **Allow search engines** |
 
-Blocks can also be rotated (from -180 to 180 degrees). Beside products you can add shapes and your own uploaded images from the **Shapes** and **Uploads** panels. The **Layers** panel lists every block so you can change which sits on top.
+## What can I add besides products?
+
+| Block | What it does | Where to find it |
+| --- | --- | --- |
+| Text | A heading or a paragraph, typed straight on the canvas | **Text** in the toolbar |
+| Picture | Your own SVG, PNG, JPEG, WebP, GIF or AVIF, up to 2 MB | **Shapes**, then **Upload** |
+| Shape | A circle, star, arrow and others, in any colour | **Shapes**, then **All shapes** |
+| Band | A strip of colour, a gradient or a photo behind whole rows | **Shapes**, **All shapes**, under **Layout** |
+| Button | A link to a product, a band on the same page, a storefront or a web address | **Shapes**, **All shapes**, under **Layout** |
+| Carousel | A row of products to swipe through | **Shapes**, **All shapes**, under **Layout** |
+| Scrolling text | One line of words that keeps moving across the canvas | **Shapes**, then **All shapes** |
+| Custom code | Your own HTML, CSS or JavaScript, such as an animation. See [How do I add custom code?](/en/products-and-storefronts/custom-code) | **Shapes**, then **All shapes** |
+
+Click a block to open its settings. Most blocks can be rotated, from -180 to 180 degrees. The **Layer** buttons decide which block sits on top, and **Layers** lists them all.
+
+## How do I undo a change?
+
+Click **Undo** in the toolbar, or press Ctrl+Z (Cmd+Z on a Mac). **Redo**, or Ctrl+Shift+Z, brings the change back. You can go back up to 50 steps, until you leave the designer.
+
+Buyers see none of it until you click **Save**, so there is no harm in trying things.
 
 ## How big can a storefront be?
 
@@ -70,13 +101,19 @@ Blocks can also be rotated (from -180 to 180 degrees). Beside products you can a
 | Canvas height | 2 to 60 rows |
 | Blocks on one storefront | Up to 120 |
 
-On a phone, the grid reflows its tiles to fit the narrow screen.
+## How does my storefront look on a phone?
+
+The grid rearranges its tiles to fit the narrow screen. Click **Mobile preview** above the canvas to see it.
+
+To arrange it yourself, open **Theme** and turn on **Arrange for phones**. Then drag and resize blocks in the mobile preview. The desktop stays as it is. To leave a block out, select it and click **Hide on phones**.
+
+Names and prices set to show on hover are always shown on a phone, because there is no mouse to hover with. **Mobile preview** shows them the same way. To show pictures only, on every screen, turn the title and the price off in **Product cards**.
 
 ## What do Show a product page and Allow search engines do?
 
 **Show a product page** decides whether tiles lead anywhere. On: tapping a tile opens that product's page, and the storefront gets a page of its own to share. Off: tiles open nothing, and the storefront's own link stops working too. A product's page only goes live with this switch on. See [Why is my product page not live?](/en/troubleshooting/product-page-not-live).
 
-**Allow search engines** decides whether those pages can appear in search results. It starts off. Off keeps your product pages out of search results, and anyone with a link can still open them. Turn it on if you want people to find your products through Google and other search engines.
+**Allow search engines** decides whether those pages can appear in search results. Your first storefront starts with it on, and each new one copies the setting from your last. On lets people find your products through Google and other search engines. Off keeps your product pages out of search results, and anyone with a link can still open them.
 
 ## What's next?
 
@@ -90,10 +127,12 @@ Copy the storefront's snippet from its **Share** page and paste it into your web
 
 ## Key terms
 
-<GlossaryList terms="storefront grid-mode product-page" />
+<GlossaryList terms="storefront page-design look block canvas product-page" />
 
 ## Related pages
 
+- [How do I start my storefront from a page design?](/en/products-and-storefronts/page-designs)
+- [How do I add custom code or an animation to my storefront?](/en/products-and-storefronts/custom-code)
 - [How do I add a product?](/en/products-and-storefronts/add-a-product)
 - [How do I add a storefront to my website?](/en/install/add-storefront-to-website)
 - [How do allowed domains work?](/en/install/allowed-domains)

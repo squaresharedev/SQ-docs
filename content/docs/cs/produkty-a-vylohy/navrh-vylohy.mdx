@@ -1,16 +1,16 @@
 ---
 title: "Jak navrhnu výlohu?"
 navTitle: "Navrhnout výlohu"
-description: "Vytvořte výlohu, vyberte jeden ze tří vzhledů, přidejte produkty do mřížky, zapněte Zobrazit produktovou stránku a uložte. Editor sám neukládá."
+description: "Vytvořte výlohu, začněte návrhem stránky nebo přidejte produkty sami, nechte zapnuté Zobrazit produktovou stránku a uložte. Editor sám neukládá."
 translationKey: "design-your-storefront"
-lastUpdated: "2026-11-03"
+lastUpdated: "2026-12-25"
 draft: false
 ---
 {/* TODO(adrian): native review */}
 
 <AnswerBlock>
 
-Otevřete Výloha a klikněte na Nová výloha. Vyberte jeden ze tří vzhledů, přidejte produkty do mřížky tlačítkem Přidat produkt a jejich velikost změňte tažením za okraje. Zapněte Zobrazit produktovou stránku, aby dlaždice otevíraly stránky produktů, a pak uložte. Editor sám neukládá.
+Otevřete Výloha a klikněte na Nová výloha. Začněte návrhem stránky, nebo přidejte produkty sami tlačítkem Produkt a jejich velikost změňte tažením za okraje. Nechte zapnuté Zobrazit produktovou stránku, aby dlaždice otevíraly stránky produktů, a nakonec klikněte na Uložit. Editor sám od sebe neukládá.
 
 </AnswerBlock>
 
@@ -20,10 +20,10 @@ Otevřete Výloha a klikněte na Nová výloha. Vyberte jeden ze tří vzhledů,
 
 1. V panelu otevřete **Výloha** a klikněte na **Nová výloha**. Otevře se editor.
 2. Pojmenujte ji v poli **Název výlohy** nahoře. Dokud to neuděláte, jmenuje se „Výloha bez názvu“.
-3. Vyberte vzhled (viz níže).
-4. Na panelu nástrojů klikněte na **Přidat produkt** a vyberte produkt. Objeví se v mřížce jako jedna buňka.
+3. Vyberte, jak začít. Klikněte pod nadpisem **Začněte návrhem stránky** na **Příběh**, **Galerie** nebo **Trh** a celá výloha se uspořádá za vás. Nebo nechte plátno prázdné a produkty přidejte sami.
+4. Na panelu nástrojů klikněte na **Produkt** a vyberte produkt. Objeví se v mřížce jako jedna buňka.
 5. Tažením za okraje dlaždici zvětšíte. Opakujte pro každý produkt, který chcete ukázat.
-6. Otevřete nastavení **Produktová stránka** a zapněte **Zobrazit produktovou stránku**.
+6. V panelu vpravo otevřete **Produktová stránka** a zkontrolujte, že je zapnuté **Zobrazit produktovou stránku**.
 7. Klikněte na **Uložit**, nebo stiskněte Ctrl+S (Cmd+S na Macu). Panel potvrdí „Výloha uložena.“
 
 </Steps>
@@ -38,6 +38,14 @@ Pokud odcházíte s neuloženými změnami, editor se zeptá „Uložit změny?�
 
 Ukázková výloha je editor naplněný ukázkovými produkty. Zkoušejte cokoli: nic se tam neukládá.
 
+## Mám začít návrhem stránky, nebo vzhledem?
+
+**Návrh stránky** uspořádá celou výlohu: rozložení, barvy i písma, a vaše produkty už jsou na místě. Jsou tři: Příběh, Galerie a Trh. Hodí se, když chcete hotovou stránku, kterou si upravíte. Viz [Jak začnu výlohu návrhem stránky?](/cs/produkty-a-vylohy/navrhy-stranky)
+
+**Vzhled** změní barvy, písmo, rohy a rozestupy a nic nepřesune. Hodí se, když se vám rozložení líbí a chcete jen změnit dojem.
+
+Můžete použít obojí: nejdřív návrh stránky, potom vzhled.
+
 ## Jaký vzhled vybrat?
 
 Vzhled nastaví barvy, písmo, rohy, rozestupy a obsah dlaždic najednou pro celou výlohu. Rozvržení, produkty a dlaždice, které jste upravili ručně, zůstanou beze změny, takže vzhled můžete kdykoli přepnout.
@@ -48,20 +56,43 @@ Vzhled nastaví barvy, písmo, rohy, rozestupy a obsah dlaždic najednou pro cel
 | Klasický | Název a cena pod každým obrázkem. |
 | Výrazný | Cena vždy na obrázku, název při najetí myší. |
 
-## Co můžu po výběru vzhledu změnit?
+Telefony a tablety nemají myš, takže se na nich při najetí myší nic ukázat nemůže. Názvy a ceny nastavené na zobrazení při najetí myší jsou tam vidět vždy.
 
-Nastavení jsou v editoru seskupená takto:
+Vzhledy najdete v nastavení **Motiv**, pod nadpisem **Návrhy stránky**.
+
+## Co můžu změnit v nastavení?
+
+Když není nic vybrané, panel vpravo ukazuje nastavení celé výlohy. Pokud je vybraný nějaký blok, klikněte na kartu **Celá výloha**. Nastavení jsou seskupená takto:
 
 | Skupina | Co v ní nastavíte |
 | --- | --- |
-| Motiv | Pozadí, barvu zvýraznění, rozestupy mřížky (0 až 32 px) a velikost plátna |
-| Záhlaví | Název výlohy a medailonek nad mřížkou |
-| Typografie | Písmo. Vlastní nahrajete jako WOFF2, WOFF, TTF nebo OTF, do 2 MB |
-| Dlaždice produktů | Zaoblení rohů, umístění názvu a ceny, styl cenovky |
+| Motiv | **Návrhy stránky**, **Vzhledy**, pět barev v části **Paleta**, pozadí, **Pohyb**, hustotu mřížky (0 až 32 px), velikost plátna a uspořádání pro telefony |
+| Záhlaví | Název obchodu a medailonek nad mřížkou, logo a odkazy v menu |
+| Písmo | Písmo výlohy. Vlastní nahrajete jako WOFF2, WOFF, TTF nebo OTF, do 2 MB |
+| Dlaždice produktů | Zaoblení rohů, umístění názvu a ceny, cenovku a co dlaždice udělá při najetí myší |
 | Vyprodáno | Jak se zobrazí produkty, které došly |
 | Produktová stránka | **Zobrazit produktovou stránku** a **Povolit vyhledávače** |
 
-Bloky jde také otáčet (od -180 do 180 stupňů). Kromě produktů můžete přidat tvary a vlastní nahrané obrázky z panelů **Tvary** a **Nahrané soubory**. Panel **Vrstvy** ukazuje všechny bloky, takže změníte, který leží nahoře.
+## Co můžu přidat kromě produktů?
+
+| Blok | Co dělá | Kde ho najdete |
+| --- | --- | --- |
+| Text | Titulek nebo odstavec, který píšete přímo na plátno | **Text** na panelu nástrojů |
+| Obrázek | Vlastní SVG, PNG, JPEG, WebP, GIF nebo AVIF, do 2 MB | **Tvary**, pak **Nahrát** |
+| Tvar | Kruh, hvězda, šipka a další, v jakékoli barvě | **Tvary**, pak **Všechny tvary** |
+| Pás | Pruh barvy, přechodu nebo fotky za celými řádky | **Tvary**, **Všechny tvary**, část **Rozvržení** |
+| Tlačítko | Odkaz na produkt, pás na stejné stránce, výlohu nebo webovou adresu | **Tvary**, **Všechny tvary**, část **Rozvržení** |
+| Karusel | Řada produktů k listování | **Tvary**, **Všechny tvary**, část **Rozvržení** |
+| Běžící text | Jeden řádek slov, který se stále pohybuje přes plátno | **Tvary**, pak **Všechny tvary** |
+| Vlastní kód | Vaše HTML, CSS nebo JavaScript, třeba animace. Viz [Jak přidám vlastní kód?](/cs/produkty-a-vylohy/vlastni-kod) | **Tvary**, pak **Všechny tvary** |
+
+Kliknutím na blok otevřete jeho nastavení. Většinu bloků jde otáčet, od -180 do 180 stupňů. Tlačítka **Vrstva** určují, který blok leží nahoře, a **Vrstvy** ukazují všechny.
+
+## Jak vrátím změnu zpět?
+
+Klikněte na panelu nástrojů na **Zpět**, nebo stiskněte Ctrl+Z (Cmd+Z na Macu). **Znovu** nebo Ctrl+Shift+Z změnu obnoví. Vrátit se můžete až o 50 kroků, dokud z editoru neodejdete.
+
+Kupující nic z toho nevidí, dokud nekliknete na **Uložit**, takže můžete v klidu zkoušet.
 
 ## Jak velká může výloha být?
 
@@ -71,13 +102,19 @@ Bloky jde také otáčet (od -180 do 180 stupňů). Kromě produktů můžete p�
 | Výška plátna | 2 až 60 řádků |
 | Bloků v jedné výloze | Nejvýše 120 |
 
-Na telefonu se dlaždice v mřížce přeskládají tak, aby se vešly na úzkou obrazovku.
+## Jak vypadá výloha na telefonu?
+
+Dlaždice v mřížce se přeskládají tak, aby se vešly na úzkou obrazovku. Uvidíte to po kliknutí na **Náhled na mobilu** nad plátnem.
+
+Pokud je chcete uspořádat sami, otevřete **Motiv** a zapněte **Uspořádání pro telefony**. Pak bloky přetahujte a zvětšujte v náhledu na mobilu. Na počítači zůstane vše beze změny. Když chcete blok na telefonu vynechat, vyberte ho a klikněte na **Skrýt na telefonech**.
+
+Názvy a ceny nastavené na zobrazení při najetí myší jsou na telefonu vidět vždy, protože telefon myš nemá. Stejně je ukazuje i **Náhled na mobilu**. Pokud chcete na všech obrazovkách ukazovat jen obrázky, vypněte název a cenu v části **Dlaždice produktů**.
 
 ## Co dělají Zobrazit produktovou stránku a Povolit vyhledávače?
 
 **Zobrazit produktovou stránku** určuje, jestli dlaždice někam vedou. Zapnuto: klepnutím na dlaždici se otevře stránka produktu a výloha má vlastní stránku ke sdílení. Vypnuto: dlaždice nic neotevřou a přestane fungovat i odkaz na samotnou výlohu. Stránka produktu se zveřejní jen se zapnutým přepínačem. Viz [Proč moje produktová stránka není zveřejněná?](/cs/reseni-problemu/produktova-stranka-neni-zverejnena).
 
-**Povolit vyhledávače** určuje, jestli se tyto stránky mohou objevit ve výsledcích vyhledávání. Na začátku je vypnuté. Vypnuté drží produktové stránky mimo výsledky vyhledávání a kdokoli s odkazem je otevře dál. Zapněte ho, pokud chcete, aby lidé našli vaše produkty přes Google a jiné vyhledávače.
+**Povolit vyhledávače** určuje, jestli se tyto stránky mohou objevit ve výsledcích vyhledávání. U první výlohy je na začátku zapnuté a každá další převezme nastavení z té poslední. Zapnuté umožní lidem najít vaše produkty přes Google a jiné vyhledávače. Vypnuté drží produktové stránky mimo výsledky vyhledávání a kdokoli s odkazem je otevře dál.
 
 ## Co dál?
 
@@ -91,10 +128,12 @@ Zkopírujte kód výlohy z její stránky **Sdílet** a vložte ho na svůj web.
 
 ## Klíčové pojmy
 
-<GlossaryList terms="storefront grid-mode product-page" />
+<GlossaryList terms="storefront page-design look block canvas product-page" />
 
 ## Související stránky
 
+- [Jak začnu výlohu návrhem stránky?](/cs/produkty-a-vylohy/navrhy-stranky)
+- [Jak přidám do výlohy vlastní kód nebo animaci?](/cs/produkty-a-vylohy/vlastni-kod)
 - [Jak přidám produkt?](/cs/produkty-a-vylohy/pridani-produktu)
 - [Jak přidám výlohu na svůj web?](/cs/instalace/pridani-vylohy-na-web)
 - [Jak fungují povolené domény?](/cs/instalace/povolene-domeny)

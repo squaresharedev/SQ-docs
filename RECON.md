@@ -163,7 +163,7 @@ code value. TODO(adrian) confirms it.
 
 - Designer at `/storefront/<id>`. Sample at `/storefront/sample` (nothing saved).
 - Grid only. Free placement ("freeform") is a future plan feature with no UI.
-- No templates. Three "Looks" (Minimal, Classic, Bold) set colours, font,
+- No templates (page designs, section 14, replace this once they ship). Three "Looks" (Minimal, Classic, Bold) set colours, font,
   corners, spacing and tile content in one go.
 - Confirmed settings: Upload a font (WOFF2, WOFF, TTF or OTF, up to 2 MB);
   colours (background, accent, text, shape fill and border); Rotation (-180 to
@@ -202,7 +202,8 @@ code value. TODO(adrian) confirms it.
 
 ## 11. Not shipped (future tense only)
 
-Freeform editor mode, templates, hosted storefronts on app.squareshare.eu,
+Freeform editor mode, templates (page designs, section 14, are built and
+waiting to ship), hosted storefronts on app.squareshare.eu,
 discovery feed or marketplace, more widgets (email signup, reservations or
 booking, availability calendar), WordPress and Wix plugins, Square Share
 checkout through Stripe (built, switched off).
@@ -236,7 +237,7 @@ relative to `Store/`. UI strings are quoted from `messages/en` and `messages/cs`
   today. CSV import up to 2 MB, photos not imported.
 - **Designer** (`storefront.json`, `src/types/storefront.ts`): canvas 3 to 12
   columns, 2 to 60 rows, 120 blocks, grid gap 0 to 32 px; explicit Save
-  (Ctrl/Cmd+S); "Allow search engines" defaults off (`allowIndexing: false`).
+  (Ctrl/Cmd+S); "Allow search engines": see section 14.
 - **Allowed domains** (`src/lib/validation/inputs.ts`, `src/lib/storefront/embed.ts`):
   pasted URLs are trimmed to the host; whole-host match, leading `www.` ignored
   both ways; no wildcards, ports, localhost or IPs; Wix `filesusr.com` frames
@@ -315,3 +316,53 @@ facts from the official sources named here (each page also carries a
   Art. 5; CJEU C-649/17 (no duty to set up a phone line); Czech Civil Code
   § 1811, § 1820; Czech act 387/2024 Sb. Each page says it is not legal
   advice and carries a TODO to check the wording against EUR-Lex.
+
+## 14. Page designs, custom code and labels on phones (verified 2026-12-25)
+
+**Not live yet.** Built on the Store branch `feature/storefront-designs-and-code`.
+The four new pages in each language are `draft: true`, and the edits to existing
+pages describe the feature in the present tense, so all of it goes live together
+with that branch and never before it. The app links to two of these pages in
+each language (`HELP_PAGES` in `src/lib/site.ts`: `custom-code` and
+`page-designs`, Czech `vlastni-kod` and `navrhy-stranky`; Czech for Czech and
+Slovak dashboards, English for the rest). Moving one needs a redirect.
+
+- **Page designs** (`src/lib/storefront/page-designs.ts`,
+  `PageDesignPicker.tsx`, `editorFinish.json` `designs`): three, free on every
+  plan, offered when a storefront is created and in the editor under Theme.
+  Replaces blocks, bands and theme. Keeps the storefront's name and bio,
+  product page, cart and checkout. One undo brings everything back. Uses the
+  products on the canvas, or up to 9 from the store when there are none; never
+  more than 48. The seller's own words are not carried over. The storefront does
+  not remember which design it came from, so a later change to a design never
+  changes a storefront.
+- **Custom code, limits** (`src/types/storefront.ts`,
+  `src/lib/storefront/code-block.ts`): 6 blocks on a storefront, 40,000
+  characters together; files .html, .htm, .svg, .css, .js, .txt; every plan.
+- **Custom code, the seal** (`src/lib/storefront/custom-code.ts`,
+  `tests/seal/custom-code-seal.spec.ts`, passing in Chromium, Firefox and
+  WebKit): runs only in the visitor's browser, in two sandboxed frames with no
+  network, storage, forms, pop-ups or navigation. Our servers store it as text
+  and never run it. The automatic check reads it like any other storefront text.
+- **Custom code, in the editor** (`CodeBlockEditor.tsx`): Run and Stop appear
+  only when there is a script; any edit pauses it; buyers always see it
+  running. A link does nothing, or scrolls when it points to a place in the
+  same code. Amber notes name files, links and storage that will not work.
+- **The automatic check** (`src/lib/moderation/auto/check.ts` `precheck`,
+  `moderation_gate` in `20261012_auto_moderation.sql`): reads the content
+  before it is stored, so a clean save never hides a storefront; otherwise the
+  row is `pending` and hidden until settled. A finding pauses the whole
+  storefront. After an automatic pause a changed save is checked again; after a
+  person's pause it waits for that person.
+- **Clicks in the designer** (`CodeTileContent.tsx`): the frame is inert there,
+  also while running. On a buyer's page it takes clicks across its whole
+  rectangle, over whatever lies under it.
+- **Search engines**: a seller's first storefront is created with
+  `allowIndexing: true` and later ones copy the most recently changed one
+  (`src/lib/storefront/actions.ts`). This corrects section 12.
+- **The three examples** on `custom-code-examples` were run in the real sealed
+  frame on 2026-12-25. Test them again there after any edit.
+- **Labels on phones** (`ProductTileContent.tsx`): a name or price set to show
+  on hover always shows on a touch screen, and in the designer's Mobile
+  preview. This changes live storefronts the
+  day the branch ships.

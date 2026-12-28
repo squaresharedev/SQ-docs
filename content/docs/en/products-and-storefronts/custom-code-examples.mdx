@@ -1,0 +1,167 @@
+---
+title: What can I build with custom code on my storefront?
+navTitle: "Custom code examples"
+description: "Animated headlines, countdowns, questions that open, moving backgrounds and small games. Copy an example below, or ask an AI assistant with our prompt."
+translationKey: custom-code-examples
+lastUpdated: 2026-12-25
+draft: true
+---
+
+<AnswerBlock>
+
+Anything that fits in one small web page and needs no internet: an animated headline, a countdown, questions that open when clicked, a moving background, a drawing or a small game. Copy one of the examples below into a custom code block, change the words, and save. Each one uses your storefront's own colours.
+
+</AnswerBlock>
+
+## How do I use an example from this page?
+
+<Steps>
+
+1. In the designer, click **Shapes**, then **All shapes**, and under **Custom code** click **Add custom code**.
+2. Select everything in the **Code** box and delete it.
+3. Copy an example below and paste it in.
+4. Change the words to your own.
+5. If there is a **Run** button, click it to try the script. Then click **Save**.
+
+</Steps>
+
+You can practise in the [sample storefront](https://dashboard.squareshare.eu/storefront/sample) first. Nothing is saved there. Examples that buyers click or point at only respond on a saved page, because a click in the designer selects the block.
+
+## How do I make an animated headline?
+
+Your accent colour glides through the words. Change "New collection". It moves without Run, because it has no script.
+
+```html title="Animated headline"
+<style>
+  body { display: grid; place-items: center; text-align: center; }
+  h2 {
+    margin: 0;
+    font-size: 13vmin;
+    color: transparent;
+    background: linear-gradient(90deg, var(--text), var(--accent), var(--text)) 0 0 / 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shine 6s linear infinite;
+  }
+  @keyframes shine { to { background-position: -200% 0; } }
+</style>
+<h2>New collection</h2>
+```
+
+## How do I show a countdown?
+
+Change the words and the date. The date is written as year, month, day, then the time and the time zone: `+02:00` is Central European summer time, `+01:00` is winter time. Click **Run** to see it count. When the time is up, it stays at zero, so take the block out afterwards.
+
+```html title="Countdown"
+<style>
+  body { display: grid; place-content: center; text-align: center; background: var(--surface); }
+  p { margin: 0 0 2vmin; font-size: 7vmin; }
+  b { font-size: 15vmin; font-variant-numeric: tabular-nums; }
+</style>
+<p>Next drop in</p>
+<b id="left"></b>
+<script>
+  const date = new Date("2027-06-01T10:00:00+02:00");
+  const two = (n) => String(n).padStart(2, "0");
+  function tick() {
+    const s = Math.max(0, Math.floor((date - Date.now()) / 1000));
+    document.getElementById("left").textContent =
+      Math.floor(s / 86400) + "d " +
+      two(Math.floor(s / 3600) % 24) + ":" + two(Math.floor(s / 60) % 60) + ":" + two(s % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+```
+
+Only count down to something real. A countdown that starts again when it ends misleads buyers.
+
+## How do I add questions that open when clicked?
+
+Copy a `<details>` part for each question. If the answers do not fit in the block, buyers can scroll inside it. Making the block taller is nicer. In the designer the questions stay closed when you click them. They open on your saved page.
+
+```html title="Questions and answers"
+<style>
+  body { box-sizing: border-box; padding: 16px; }
+  details { padding: 12px 0; border-bottom: 1px solid var(--text); }
+  summary { font-weight: 600; cursor: pointer; }
+</style>
+<details>
+  <summary>What size is it?</summary>
+  <p>30 by 40 cm, unframed.</p>
+</details>
+<details>
+  <summary>How is it packed?</summary>
+  <p>Rolled in a cardboard tube.</p>
+</details>
+```
+
+## Which examples come with the designer?
+
+They are under **Start from an example**, in the settings of every custom code block.
+
+| Example | What it is | Good for |
+| --- | --- | --- |
+| Spinning badge | Your words turning around a star | A corner of the canvas, beside a headline |
+| Soft glow | Slow, blurred shapes in your accent colour | Behind text or a product, one layer down |
+| Moving dots | A field of dots that reacts to the buyer's mouse | A wide strip across the top |
+
+To use one as a background, make the block large and send it to the back with the **Layer** buttons in its settings.
+
+## Can an AI assistant write it for me?
+
+Yes. Copy this prompt into Claude, ChatGPT or another assistant, and describe what you want in the second line. It lists the rules a block has to follow, so the answer works the first time.
+
+<Snippet>
+
+```text title="Prompt for an AI assistant"
+Write a small animation or interactive piece for a custom code block on my SquareShare storefront.
+What I want: [describe it here, for example "snow falling slowly over a dark background"]
+
+Rules it has to follow:
+- One piece of HTML, with its CSS in a <style> tag and its JavaScript in a <script> tag.
+- It has no internet. Do not load libraries, web fonts, pictures, video or data. Draw with HTML, CSS, SVG or canvas.
+- No links, forms, pop-up messages, cookies or localStorage. For buttons, use <button> with a click listener.
+- It fills a block of any size, from 150 to 1200 pixels wide. Use vmin, vw or percentages.
+- Use these colours, which are already defined: var(--background), var(--text), var(--accent), var(--surface), var(--muted).
+- It stands still for people who prefer reduced motion.
+- At most 8000 characters.
+Answer with the code only.
+```
+
+</Snippet>
+
+Paste the answer into the **Code** box. If something does not work, copy the note the designer shows back to the assistant and ask it to fix that.
+
+An assistant connected to your SquareShare account can also place the block for you. See [How do I connect an AI assistant to SquareShare?](/en/account/connect-ai-assistant)
+
+## Can I use code I found online?
+
+Often, yes. Check two things first:
+
+- **Its licence.** The author has to allow you to use it in a business.
+- **What it loads.** Many examples need a library or a font from an address, and those do not work here. The designer warns you when it spots one.
+
+On sites that show HTML, CSS and JavaScript in separate boxes, put them together like this:
+
+```html title="Three boxes in one block"
+<style>
+  /* the CSS goes here */
+</style>
+
+<!-- the HTML goes here -->
+
+<script>
+  // the JavaScript goes here
+</script>
+```
+
+## Key terms
+
+<GlossaryList terms="custom-code block canvas" />
+
+## Related pages
+
+- [How do I add custom code or an animation?](/en/products-and-storefronts/custom-code)
+- [Why is my custom code not working?](/en/troubleshooting/custom-code-not-working)
+- [How do I start from a page design?](/en/products-and-storefronts/page-designs)

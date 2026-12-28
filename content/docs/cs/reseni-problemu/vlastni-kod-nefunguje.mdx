@@ -1,0 +1,109 @@
+---
+title: "Proč můj vlastní kód nefunguje?"
+navTitle: "Potíže s vlastním kódem"
+description: "Skript obvykle čeká, až kliknete na Spustit, nebo kód načítá něco z internetu, a to je blokované. Přečtěte si poznámku pod polem s kódem."
+translationKey: "custom-code-not-working"
+lastUpdated: "2026-12-25"
+draft: true
+---
+{/* TODO(adrian): native review */}
+
+<AnswerBlock>
+
+Nejčastěji je skript v editoru pozastavený, dokud nekliknete na Spustit, nebo se kód snaží načíst knihovnu, písmo či obrázek z internetu, a to vlastní kód nesmí. Nejdřív se podívejte na poznámku pod polem s kódem. Pojmenuje, co je blokované. Potom projděte tabulku níže.
+
+</AnswerBlock>
+
+## Co zkontrolovat nejdřív?
+
+| Co vidíte | Proč | Co s tím |
+| --- | --- | --- |
+| V editoru se nic nehýbe | Skripty jsou během úprav pozastavené | Klikněte na **Spustit**. Kupující ho vidí běžet vždy |
+| Kliknutí ani najetí myší v editoru nic nedělá | Kliknutím se tam blok vybere | Uložte a vyzkoušejte ho na svém webu nebo přes **Zobrazit stránku** |
+| Hýbalo se to a přestalo | Změnili jste kód, a to ho pozastaví | Klikněte znovu na **Spustit** |
+| Chybí tlačítko **Spustit** | Kód nemá žádný skript, takže není co spouštět | Nic. Už teď vypadá tak, jak ho vidí kupující |
+| Blok je prázdný | Kód potřebuje soubor z internetu, nebo je v něm chyba | Přečtěte si poznámku pod polem s kódem a pokračujte níže |
+| Kód se ukazuje jako obyčejný text | CSS nebo JavaScript chybí jeho značka | CSS dejte mezi `<style>` a `</style>`, JavaScript mezi `<script>` a `</script>` |
+| Rozbitý obrázek | Obrázek je soubor nebo adresa, ne součást kódu | Použijte blok s obrázkem, nebo ho v kódu nakreslete jako SVG |
+| Písmo vypadá obyčejně | Webová písma se nenačtou | Použijte běžné písmo, třeba `font-family: Georgia, serif`. Písmo vaší výlohy se do bloku nedostane |
+| Odkaz nic nedělá | Odkazy ven z bloku jsou vypnuté | Přidejte vedle nebo přes něj **Tlačítko** |
+| Kupující neotevře produkt vedle něj | Blok leží přes dlaždici a zachytí kliknutí, i tam, kde je průhledný | Zmenšete ho, nebo ho pošlete dozadu tlačítky **Vrstva** |
+| Formulář nic nedělá | Formuláře jsou vypnuté, i když je obsluhuje JavaScript | Použijte `<button>` s posluchačem kliknutí, mimo `<form>` |
+| Obsah je oříznutý nebo má posuvník | Je nakreslený větší než jeho blok | Zvětšete blok, nebo použijte rozměry jako `vmin` a `100%` |
+| Ostatním se hýbe, vám ne | Máte v zařízení vypnuté animace | Zapněte je v nastavení systému |
+| V editoru to funguje, na stránce ne | Změna není uložená | Klikněte na **Uložit** a stránku znovu načtěte |
+| Napsaný kód zmizel | Byl nad limit a vy jste klikli jinam | Vložte ho znovu a zkracujte, dokud se podle počítadla nevejde |
+
+## Co znamenají poznámky pod polem s kódem?
+
+| Poznámka | Co s tím |
+| --- | --- |
+| „Tady se nenačte:“ a jeden nebo více názvů. „Všechno musí být přímo v kódu.“ | Kód si o tyto soubory říká. Odeberte je, nebo zkopírujte jejich obsah do kódu. |
+| „Odkazy, formuláře a vyskakovací zprávy ve vlastním kódu nic nedělají.“ | Odeberte je. Pro odkaz přidejte **Tlačítko** ze stejného panelu **Tvary**. |
+| „V prohlížeči návštěvníka se tu nedá nic uložit“ | Odeberte řádky s `localStorage`, `sessionStorage` nebo `document.cookie`. Skript se na nich zastaví. |
+
+Poznámky jsou jen nápověda. Kód čtou, ale nespouštějí. Pokud na uložené výloze funguje, nemusíte si jich všímat.
+
+## Co znamenají chybové zprávy?
+
+| Zpráva | Oprava |
+| --- | --- |
+| „znaků více, takže poslední změna na plátně není.“ | Zkracujte kód, dokud zpráva nezmizí. Nejvíc místa zaberou obrázky zapsané do kódu. |
+| „Takový soubor sem nejde nahrát.“ | Nahrajte soubor `.html`, `.svg`, `.css`, `.js` nebo `.txt`. Soubor `.zip` nejdřív rozbalte a jeho části spojte do jednoho souboru. |
+| „Soubor je příliš velký.“ | Výloha pojme celkem 40 000 znaků kódu. Odeberte ze souboru obrázky a knihovny. |
+| „Výloha pojme nejvýše 6 bloků vlastního kódu a celkem 40 000 znaků.“ | Než přidáte další, nějaký blok odeberte nebo zkraťte. Stejnou zprávu uvidíte, když se nevejde kopie. |
+| „Vlastní kód obsahuje nepodporované znaky.“ | S kódem se zkopírovalo něco neviditelného. Vložte ho nejdřív do obyčejného textového editoru a zkopírujte ho odtamtud. |
+
+## Jak najdu chybu ve skriptu?
+
+<Steps>
+
+1. Uložte výlohu a otevřete svůj web, nebo klikněte nahoře v editoru na ikonu se šipkou, **Zobrazit stránku**.
+2. Otevřete vývojářské nástroje prohlížeče: ve většině prohlížečů F12, na Macu Cmd+Option+I.
+3. Vyberte kartu **Konzole** (**Console**) a stránku znovu načtěte.
+4. Hledejte červený řádek. Říká, co se nepovedlo.
+
+</Steps>
+
+Řádek, který zmiňuje „Content Security Policy“, znamená, že se kód pokusil načíst něco z internetu. Pokud vám pomáhal AI asistent, vložte mu červený řádek a požádejte o opravu.
+
+Jedna chyba může zastavit všechno: skripty v bloku běží společně, takže chyba v prvním zastaví i ostatní.
+
+## Proč se na mém webu vůbec neukazuje?
+
+Pokud celá výloha zmizí hned po uložení, automatická kontrola možná potřebuje víc času. Pár sekund počkejte a stránku načtěte znovu. Pokud panel píše, že je pozastavená, [čtěte níže](#výlohu-mi-kvůli-kódu-zastavili-co-teď). Jinak za to kód nemůže. Viz [Proč se moje výloha na webu nezobrazuje?](/cs/reseni-problemu/vyloha-se-nezobrazuje)
+
+Pokud chybí jen tento blok, zkontrolujte, že máte uloženo a že není v nastavení **Na telefonech** skrytý.
+
+## Kód mi zasekl stránku. Jak ho dostanu pryč?
+
+Načtěte editor znovu. Skripty se v něm samy nikdy nespustí, takže blok vždycky můžete vybrat a kód opravit, nebo kliknout na **Odebrat z mřížky**. Potom uložte.
+
+## Výlohu mi kvůli kódu zastavili. Co teď?
+
+Dokud je zastavená, kupující výlohu nikde neuvidí: ani na její vlastní stránce, ani na vašem webu, ani přes sdílený odkaz. Nic se nesmazalo a v editoru ji otevřete dál. Co dělat, záleží na tom, co píše panel:
+
+| Panel píše | Co s tím |
+| --- | --- |
+| **Kontroluje se** | Pár sekund počkejte a stránku načtěte znovu |
+| **V posouzení** | Dívá se na ni člověk. Počkejte na rozhodnutí |
+| **Pozastaveno**, automatickou kontrolou | Změňte, co je v seznamu, nebo blok odeberte, a uložte. Hned se zkontroluje znovu, a pokud projde, zveřejní se. Když si kontrola není jistá, zůstane skrytá, dokud nerozhodne člověk |
+| **Pozastaveno**, člověkem | Proveďte změny ze seznamu. Zůstane skrytá, dokud je neschválíme |
+
+Nejčastějším důvodem je kód, který po kupujících chce heslo nebo číslo karty, nebo který napodobuje pokladnu. Pozastavit můžeme i kód, který je schválně nečitelný, takže vkládejte jeho čitelnou verzi. Pokud si myslíte, že jde o omyl, požádejte o přezkoumání ze zprávy v panelu.
+
+## Pořád to nefunguje?
+
+Napište na office@squareshare.eu název výlohy, jaký prohlížeč používáte a co jste čekali. Kód můžete vložit do e-mailu.
+
+<Buttons>
+
+[Napsat na office@squareshare.eu](mailto:office@squareshare.eu) [Vlastní kód krok za krokem](/cs/produkty-a-vylohy/vlastni-kod)
+
+</Buttons>
+
+## Související stránky
+
+- [Jak přidám vlastní kód nebo animaci?](/cs/produkty-a-vylohy/vlastni-kod)
+- [Co můžu vytvořit vlastním kódem?](/cs/produkty-a-vylohy/priklady-vlastniho-kodu)
+- [Co znamená tato chybová zpráva v panelu?](/cs/reseni-problemu/chybove-zpravy-panelu)

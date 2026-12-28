@@ -1,0 +1,195 @@
+---
+title: "Jak přidám do výlohy vlastní kód nebo animaci?"
+navTitle: "Vlastní kód"
+description: "V editoru otevřete Tvary, Všechny tvary a klikněte na Přidat vlastní kód. Vložte HTML, CSS nebo JavaScript, nahrajte soubor, nebo upravte příklad."
+translationKey: "custom-code"
+lastUpdated: "2026-12-25"
+draft: true
+---
+{/* TODO(adrian): native review */}
+
+<AnswerBlock>
+
+V editoru výlohy klikněte na Tvary, pak na Všechny tvary a v části Vlastní kód na Přidat vlastní kód. Vložte své HTML, CSS nebo JavaScript, nahrajte soubor, nebo začněte od hotového příkladu. Kód běží odděleně v prohlížeči kupujícího, takže se nedostane k vašemu účtu, na vaši stránku ani na internet.
+
+</AnswerBlock>
+
+## Musím umět programovat?
+
+Ne. Použít ho můžete na třech úrovních:
+
+- **Nechat příklad, jak je.** Točící se odznak, jemná záře nebo pohyblivé tečky, ve vašich barvách.
+- **Změnit v příkladu text.** Najděte ho v poli s kódem a přepište.
+- **Přinést vlastní.** Napište ho sami, nebo si o něj řekněte AI asistentovi. Zadání ke zkopírování je na stránce [Příklady vlastního kódu](/cs/produkty-a-vylohy/priklady-vlastniho-kodu).
+
+Pokud chcete jen pohyblivý text, tlačítko s odkazem nebo produkty k listování, kód nepotřebujete. **Běžící text**, **Tlačítko** a **Karusel** jsou ve stejném panelu, hned nad ním.
+
+## Jak ho přidám?
+
+<Steps>
+
+1. Otevřete výlohu v editoru.
+2. Na panelu nástrojů klikněte na **Tvary** a pak na **Všechny tvary**. Otevře se panel.
+3. V části **Vlastní kód** klikněte na **Přidat vlastní kód**.
+4. Na plátně se objeví točící se odznak a otevře se jeho nastavení. Je to příklad, který si upravíte.
+5. Kód přepište nebo vložte vlastní, vyberte jiný příklad, nebo klikněte na **Nahrát soubor**.
+6. Pokud kód obsahuje skript, vyzkoušejte ho tlačítkem **Spustit**.
+7. Přetáhněte blok na místo, tažením za okraje změňte jeho velikost a klikněte na **Uložit**.
+
+</Steps>
+
+Jak ho vidí kupující, zjistíte po uložení: otevřete svůj web, nebo vlastní stránku výlohy. Tu otevře ikona se šipkou nahoře v editoru, **Zobrazit stránku**. Ikona se ukáže, když máte vyplněné údaje prodejce a zapnuté **Zobrazit produktovou stránku**.
+
+Vlastní kód může přidat i každý z vašeho týmu, kdo smí výlohu upravovat.
+
+## Které soubory můžu nahrát?
+
+| Soubor | Co se s ním stane |
+| --- | --- |
+| `.html`, `.htm`, `.txt` | Použije se, jak je |
+| `.svg` | Použije se, jak je, jako obrázek, který se může hýbat |
+| `.css` | Vloží se do značky `<style>` |
+| `.js` | Vloží se do značky `<script>` |
+
+Soubor nahradí kód v poli. Krokem zpět se původní kód vrátí. Samotný soubor se neukládá, jen jeho text. Když ho chcete později změnit, upravte text, nebo soubor nahrajte znovu.
+
+Projekt z několika souborů musíte spojit do jednoho. CSS zkopírujte do značky `<style>` a JavaScript do značky `<script>` uvnitř HTML. Soubor `.zip` nahrát nejde.
+
+## Co dělají Spustit a Zastavit?
+
+Skripty jsou v editoru pozastavené, aby vás kód s chybou nikdy neodřízl od vlastní výlohy. **Spustit** pustí skript v tomto bloku, abyste ho mohli vyzkoušet. **Zastavit** ho zase pozastaví.
+
+- **Kupující ho vidí běžet vždy.** Spustit a Zastavit se týkají jen vás v editoru.
+- **Kliknutí se k němu v editoru nedostane.** Kliknutím tam blok vyberete, abyste ho mohli přesunout. Tlačítka, hry a vše, co sleduje myš, reagují jen na uložené stránce. Pokud je chcete vyzkoušet dřív než kupující, použijte druhou výlohu, kterou jste nikomu neposlali.
+- **Každá změna kódu ho pozastaví.** Po úpravě klikněte znovu na **Spustit**.
+- **Tlačítko Spustit chybí?** Pak kód žádný skript nemá a už teď vypadá tak, jak ho vidí kupující. Animace v CSS se hýbou i bez spuštění.
+
+## Jak použiju barvy své výlohy?
+
+Pět barev z nastavení **Motiv**, **Paleta** je připravených jako proměnné CSS. Když tam barvu změníte, kód se přizpůsobí.
+
+| Napište | Dostanete |
+| --- | --- |
+| `var(--background)` | **Pozadí**, barvu výlohy |
+| `var(--text)` | **Text** |
+| `var(--accent)` | **Zvýraznění**, barvu tlačítek a nadpisů |
+| `var(--surface)` | **Plochu**, barvu dlaždic produktů |
+| `var(--muted)` | **Tlumenou**, jemný tón pro velké plochy. Na text je příliš světlá |
+
+```html title="Rámeček ve vašich barvách"
+<div style="height: 100%; background: var(--accent); color: var(--background)">
+  Dobrý den
+</div>
+```
+
+Dokud blok v kódu nedostane pozadí, je průhledný a plátno je skrz něj vidět.
+
+## Můžu ho dát přes produkt nebo za něj?
+
+Ano. Bloky se můžou překrývat a tlačítky **Vrstva** v nastavení bloku ho posunete dopředu nebo dozadu.
+
+Pro ozdobu je bezpečnější místo vzadu. Blok vpředu totiž zachytí i kliknutí, a to v celém svém obdélníku, i tam, kde je průhledný. Kupující pak produkt pod ním neotevře. Pokud chcete na dlaždici odznak, nechte jeho blok malý a dejte ho do rohu.
+
+## Co vlastní kód neumí?
+
+Je oddělený záměrně. Všechno, co používá, musí být přímo v kódu.
+
+| Neumí | Udělejte místo toho |
+| --- | --- |
+| Načíst knihovnu, webové písmo, obrázek, video nebo data z nějaké adresy | Vložte je do kódu, nebo se podívejte na další řádky |
+| Ukázat fotku z vašeho počítače | Nahrajte ji v panelu na kartě **Nahrané** a umístěte jako blok s obrázkem |
+| Použít písmo vaší výlohy nebo písmo z odkazu | Uveďte běžné písmo, třeba `Georgia, serif`. Písmo nahrané v nastavení **Písmo** platí pro zbytek výlohy |
+| Otevřít odkaz | Přidejte vedle nebo přes něj **Tlačítko** |
+| Přijmout platbu tlačítkem PayPal nebo Stripe | Vložte platební odkaz k produktu jako odkaz na nákup |
+| Odeslat formulář nebo ukázat vyskakovací zprávu | Použijte produktovou stránku, nebo tlačítko s odkazem na formulář na vašem webu |
+| Pamatovat si návštěvníka přes cookies nebo `localStorage` | Nejde to. Každá návštěva začíná znovu |
+| Číst vaše produkty nebo ceny | Použijte dlaždice produktů a karusely, které jsou vždy aktuální |
+| Změnit cokoli mimo svůj blok | Použijte nastavení v editoru |
+| Spustit stahování | Prodávejte nebo sdílejte soubor jako produkt |
+
+Editor vás upozorní už při psaní. Když to vypadá, že kód chce něco, co mít nemůže, poznámka pod polem s kódem to řekne a pojmenuje nejvýše tři soubory.
+
+Odkazy uvnitř kódu po kliknutí nic neudělají. Výjimkou je odkaz na místo ve stejném kódu, třeba `#detaily`: ten na něj posune.
+
+Chatovací bubliny, analytika, videa z YouTube a formuláře k newsletteru potřebují internet, takže tu nefungují. Přidejte je na svůj web vedle výlohy.
+
+## Můžu do kódu vložit obrázek?
+
+Ano, pokud je malý. Nejlepší jsou kresby v SVG: jsou ostré v každé velikosti a zaberou málo místa. Fotku jde do kódu zapsat jako adresu `data:`, ale běžně velká fotka se do dostupného místa nevejde. Na fotky použijte blok s obrázkem.
+
+## Kolik kódu můžu přidat?
+
+| Limit | Kolik |
+| --- | --- |
+| Bloků vlastního kódu v jedné výloze | Nejvýše 6 |
+| Znaků kódu v jedné výloze, všechny bloky dohromady | Nejvýše 40 000 |
+
+Počítadlo pod polem ukazuje, kolik se do tohoto bloku ještě vejde. Když limit překročíte, plátno si nechá poslední verzi, která se vešla. Delší kód zůstane v poli, dokud je blok vybraný. Zkraťte ho tedy dřív, než kliknete jinam, nebo si uložte kopii.
+
+## Jak vypadá na telefonu?
+
+Blok má velikost, kterou mu dáte, na počítači i v náhledu na mobilu. Ověříte to kliknutím na **Náhled na mobilu** nad plátnem. Kód blok vyplní v každé velikosti, takže používejte rozměry, které se přizpůsobí: `vmin`, `vw` nebo `width: 100%` místo pevných pixelů. Uvnitř bloku je `100vw` šířka bloku, ne obrazovky.
+
+Pokud si zobrazení na telefonu uspořádáváte sami, najdete v nastavení bloku také **Na telefonech**, **Skrýt na telefonech**. Hodí se pro animaci, která dává smysl jen na široké obrazovce.
+
+Telefon nemá myš, takže za najetí myší neschovávejte nic důležitého.
+
+## Proč se na některých počítačích nehýbe?
+
+Někteří lidé mají animace v nastavení počítače nebo telefonu vypnuté, často proto, že jim pohyb dělá špatně. Animace v CSS se jim pak samy zastaví, a jen jim. Pokud se nehýbe vám, zkontrolujte toto nastavení: ve Windows **Efekty animace**, na Macu a iPhonu **Omezit pohyb**, v Androidu **Odebrat animace**.
+
+## Je to bezpečné?
+
+Ano, pro vás i pro kupující.
+
+- **Nikdy neběží na serveru.** SquareShare ho ukládá jako text. Běží jen v prohlížeči člověka, který si výlohu prohlíží.
+- **Běží v uzavřeném prostoru.** Nevidí váš účet, objednávky, cookies kupujícího, váš web ani stránku kolem sebe.
+- **Nemá internet.** Nic nikam nepošle a nic odnikud nestáhne.
+- **Neodvede kupujícího jinam.** Žádné odkazy, vyskakovací okna, formuláře ani stahování.
+- **Neodřízne vás od výlohy.** Skripty jsou v editoru pozastavené, takže blok můžete vždycky otevřít a odebrat.
+
+Oddělení chrání data, ne rychlost. Skript s chybou, který nikdy neskončí, může stránku zaseknout i kupujícím. Než uložíte, klikněte proto na **Spustit** a chvíli ho sledujte.
+
+Vkládejte jen kód, který můžete ukázat. Kdo si otevře vaši výlohu, může si přečíst i její kód, stejně jako u každé webové stránky. Nikdy do něj nepište heslo ani tajný klíč.
+
+## Je něco zakázané?
+
+Platí stejná pravidla jako pro zbytek výlohy. Kód nesmí po kupujících chtít heslo, číslo karty nebo přihlášení a nesmí napodobovat pokladnu, banku ani SquareShare.
+
+Nový kód při ukládání přečte automatická kontrola, stejně jako texty a obrázky. Většinou si ničeho nevšimnete. Když kontrola potřebuje víc času, kupující výlohu do jejího konce nevidí, obvykle pár sekund. Když najde něco proti pravidlům, pozastaví celou výlohu, nejen ten blok. Viz [Výlohu mi kvůli kódu zastavili](/cs/reseni-problemu/vlastni-kod-nefunguje#výlohu-mi-kvůli-kódu-zastavili-co-teď).
+
+## Co napsat do pole Co ukazuje?
+
+Pár slov, třeba „Točící se odznak novinky“. Čtečky obrazovky je přečtou kupujícím, kteří blok nevidí. Na stránce se neukazují.
+
+## Přečte si Google text v mém kódu?
+
+Nepočítejte s tím. Kód se vykreslí až v prohlížeči návštěvníka, ve vlastním uzavřeném prostoru, a není součástí textu stránky. Slova, podle kterých vás mají lidé najít, dejte do bloku **Text**.
+
+## Zpomalí to výlohu?
+
+Jen nepatrně. Blok se spustí, teprve když se k němu kupující přiblíží, a nic se kvůli němu nestahuje. Kód, který neustále hodně kreslí, může zahřívat starší telefon. Než výlohu nasdílíte, vyzkoušejte ji na telefonu.
+
+## Funguje i na mém webu?
+
+Ano. Ukazuje se všude, kde se ukazuje výloha: vložená na vašem webu i na vlastní stránce výlohy. Vlastní kód patří k výloze, takže na produktových stránkách ani v pokladně není.
+
+V seznamu výloh malý obrázek ukazuje jen název bloku a kód nespouští.
+
+## Mám to ve svém tarifu?
+
+Ano. Vlastní kód je v každém tarifu, i v tom bezplatném.
+
+## Jak ho odstraním?
+
+Klikněte na blok a pak na **Odebrat z mřížky**. Dokud z editoru neodejdete, krokem zpět ho vrátíte. Odebere ho i výběr [návrhu stránky](/cs/produkty-a-vylohy/navrhy-stranky).
+
+## Klíčové pojmy
+
+<GlossaryList terms="custom-code block canvas" />
+
+## Související stránky
+
+- [Co můžu vytvořit vlastním kódem?](/cs/produkty-a-vylohy/priklady-vlastniho-kodu)
+- [Proč můj vlastní kód nefunguje?](/cs/reseni-problemu/vlastni-kod-nefunguje)
+- [Jak navrhnu výlohu?](/cs/produkty-a-vylohy/navrh-vylohy)

@@ -3,7 +3,7 @@ title: What does this dashboard error message mean?
 navTitle: "Error messages"
 description: "Most mean a limit: images in PNG, JPG, WEBP, GIF or AVIF under 10 MB, downloads under 200 MB, purchase links starting https://, and at most 10 domains."
 translationKey: dashboard-error-messages
-lastUpdated: 2026-11-05
+lastUpdated: 2026-12-25
 draft: false
 ---
 
@@ -53,6 +53,17 @@ Most dashboard errors come from a limit on a file, a link or a list. Images must
 | Each entry in domains can only be listed once. | Delete the duplicate |
 
 You can paste a full address: the dashboard trims `https://www.YourSite.com/shop/` to `www.yoursite.com` before it checks. See [How do allowed domains work?](/en/install/allowed-domains)
+
+## Storefront designer
+
+| Message | Fix |
+| --- | --- |
+| This storefront is full. | A storefront holds up to 120 blocks. Remove one to add another |
+| Page designs work with up to 48 products on the board. | Remove products from the canvas until 48 are left, or arrange the storefront by hand |
+| A message that a storefront can hold up to 6 custom code blocks, or 40,000 characters of custom code | Remove a block, or shorten the code |
+| Custom code contains unsupported characters. | Paste the code into a plain text editor first, then copy it from there |
+
+Notes under the code box, such as "Can't load here:", are on [Why is my custom code not working?](/en/troubleshooting/custom-code-not-working)
 
 ## Seller details
 

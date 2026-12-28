@@ -1,0 +1,168 @@
+---
+title: "Co můžu ve výloze vytvořit vlastním kódem?"
+navTitle: "Příklady vlastního kódu"
+description: "Animované titulky, odpočty, rozbalovací otázky, pohyblivá pozadí i malé hry. Zkopírujte příklad níže, nebo dejte naše zadání AI asistentovi."
+translationKey: "custom-code-examples"
+lastUpdated: "2026-12-25"
+draft: true
+---
+{/* TODO(adrian): native review */}
+
+<AnswerBlock>
+
+Cokoli, co se vejde na jednu malou webovou stránku a nepotřebuje internet: animovaný titulek, odpočet, otázky, které se po kliknutí rozbalí, pohyblivé pozadí, kresbu nebo malou hru. Zkopírujte některý příklad níže do bloku vlastního kódu, změňte text a uložte. Každý používá barvy vaší výlohy.
+
+</AnswerBlock>
+
+## Jak použiju příklad z této stránky?
+
+<Steps>
+
+1. V editoru klikněte na **Tvary**, pak na **Všechny tvary** a v části **Vlastní kód** na **Přidat vlastní kód**.
+2. V poli **Kód** všechno označte a smažte.
+3. Zkopírujte příklad níže a vložte ho.
+4. Přepište text na vlastní.
+5. Pokud vidíte tlačítko **Spustit**, vyzkoušejte jím skript. Pak klikněte na **Uložit**.
+
+</Steps>
+
+Nejdřív si to můžete vyzkoušet v [ukázkové výloze](https://dashboard.squareshare.eu/storefront/sample). Nic se tam neukládá. Příklady, na které se kliká nebo které sledují myš, reagují jen na uložené stránce, protože kliknutí v editoru vybere blok.
+
+## Jak vytvořím animovaný titulek?
+
+Slovy projíždí vaše barva zvýraznění. Přepište „Nová kolekce“. Hýbe se i bez spuštění, protože nemá žádný skript.
+
+```html title="Animovaný titulek"
+<style>
+  body { display: grid; place-items: center; text-align: center; }
+  h2 {
+    margin: 0;
+    font-size: 13vmin;
+    color: transparent;
+    background: linear-gradient(90deg, var(--text), var(--accent), var(--text)) 0 0 / 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shine 6s linear infinite;
+  }
+  @keyframes shine { to { background-position: -200% 0; } }
+</style>
+<h2>Nová kolekce</h2>
+```
+
+## Jak ukážu odpočet?
+
+Změňte text a datum. Datum se píše jako rok, měsíc a den, pak čas a časové pásmo: `+02:00` je letní čas, `+01:00` zimní. Kliknutím na **Spustit** uvidíte, jak odpočítává. Po uplynutí času zůstane na nule, takže blok potom odeberte.
+
+```html title="Odpočet"
+<style>
+  body { display: grid; place-content: center; text-align: center; background: var(--surface); }
+  p { margin: 0 0 2vmin; font-size: 7vmin; }
+  b { font-size: 15vmin; font-variant-numeric: tabular-nums; }
+</style>
+<p>Další kolekce za</p>
+<b id="left"></b>
+<script>
+  const date = new Date("2027-06-01T10:00:00+02:00");
+  const two = (n) => String(n).padStart(2, "0");
+  function tick() {
+    const s = Math.max(0, Math.floor((date - Date.now()) / 1000));
+    document.getElementById("left").textContent =
+      Math.floor(s / 86400) + "d " +
+      two(Math.floor(s / 3600) % 24) + ":" + two(Math.floor(s / 60) % 60) + ":" + two(s % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+```
+
+Odpočítávejte jen k něčemu skutečnému. Odpočet, který po skončení začne znovu, kupující klame.
+
+## Jak přidám otázky, které se po kliknutí rozbalí?
+
+Pro každou otázku zkopírujte část `<details>`. Když se odpovědi do bloku nevejdou, může v něm kupující posouvat. Hezčí je blok zvětšit. V editoru se otázky po kliknutí nerozbalí. Rozbalí se na uložené stránce.
+
+```html title="Otázky a odpovědi"
+<style>
+  body { box-sizing: border-box; padding: 16px; }
+  details { padding: 12px 0; border-bottom: 1px solid var(--text); }
+  summary { font-weight: 600; cursor: pointer; }
+</style>
+<details>
+  <summary>Jak je velký?</summary>
+  <p>30 × 40 cm, bez rámu.</p>
+</details>
+<details>
+  <summary>Jak je zabalený?</summary>
+  <p>Srolovaný v papírovém tubusu.</p>
+</details>
+```
+
+## Které příklady jsou přímo v editoru?
+
+Najdete je pod nadpisem **Začít od příkladu** v nastavení každého bloku vlastního kódu.
+
+| Příklad | Co to je | Kam se hodí |
+| --- | --- | --- |
+| Točící se odznak | Vaše slova obíhající kolem hvězdy | Do rohu plátna, vedle titulku |
+| Jemná záře | Pomalé rozostřené tvary v barvě zvýraznění | Za text nebo produkt, o vrstvu níž |
+| Pohyblivé tečky | Pole teček, které reaguje na myš kupujícího | Do širokého pruhu nahoře |
+
+Jako pozadí ho použijete tak, že blok zvětšíte a tlačítky **Vrstva** v jeho nastavení ho pošlete dozadu.
+
+## Může mi ho napsat AI asistent?
+
+Ano. Zkopírujte toto zadání do Clauda, ChatGPT nebo jiného asistenta a na druhém řádku popište, co chcete. Zadání obsahuje pravidla, která blok musí dodržet, takže odpověď bude fungovat napoprvé.
+
+<Snippet>
+
+```text title="Zadání pro AI asistenta"
+Napiš malou animaci nebo interaktivní prvek do bloku vlastního kódu ve výloze SquareShare.
+Co chci: [popište to tady, třeba „pomalu padající sníh na tmavém pozadí“]
+
+Pravidla, která musí dodržet:
+- Jeden kus HTML, s CSS ve značce <style> a JavaScriptem ve značce <script>.
+- Nemá internet. Nenačítej knihovny, webová písma, obrázky, video ani data. Kresli pomocí HTML, CSS, SVG nebo canvasu.
+- Žádné odkazy, formuláře, vyskakovací zprávy, cookies ani localStorage. Na tlačítka použij <button> s posluchačem kliknutí.
+- Vyplní blok jakékoli velikosti, od 150 do 1200 pixelů na šířku. Použij vmin, vw nebo procenta.
+- Použij tyto barvy, které už jsou definované: var(--background), var(--text), var(--accent), var(--surface), var(--muted).
+- Lidem, kteří chtějí omezit pohyb, se nehýbe.
+- Nejvýše 8000 znaků.
+Odpověz jen kódem.
+```
+
+</Snippet>
+
+Odpověď vložte do pole **Kód**. Když něco nefunguje, zkopírujte asistentovi poznámku, kterou editor ukazuje, a požádejte ho o opravu.
+
+Asistent připojený k vašemu účtu SquareShare může blok i rovnou přidat. Viz [Jak připojím AI asistenta k SquareShare?](/cs/ucet/pripojeni-ai-asistenta)
+
+## Můžu použít kód, který najdu na internetu?
+
+Často ano. Nejdřív ověřte dvě věci:
+
+- **Licenci.** Autor musí dovolit použití při podnikání.
+- **Co načítá.** Mnoho příkladů potřebuje knihovnu nebo písmo z nějaké adresy, a to tu nefunguje. Editor vás upozorní, když na něco takového narazí.
+
+Na stránkách, které ukazují HTML, CSS a JavaScript ve třech polích, je spojte takto:
+
+```html title="Tři pole v jednom bloku"
+<style>
+  /* sem patří CSS */
+</style>
+
+<!-- sem patří HTML -->
+
+<script>
+  // sem patří JavaScript
+</script>
+```
+
+## Klíčové pojmy
+
+<GlossaryList terms="custom-code block canvas" />
+
+## Související stránky
+
+- [Jak přidám vlastní kód nebo animaci?](/cs/produkty-a-vylohy/vlastni-kod)
+- [Proč můj vlastní kód nefunguje?](/cs/reseni-problemu/vlastni-kod-nefunguje)
+- [Jak začnu návrhem stránky?](/cs/produkty-a-vylohy/navrhy-stranky)

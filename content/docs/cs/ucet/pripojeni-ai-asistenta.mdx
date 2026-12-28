@@ -3,7 +3,7 @@ title: "Jak připojím AI asistenta k SquareShare?"
 navTitle: "AI asistent"
 description: "Přidejte adresu MCP serveru SquareShare do Claude nebo jiné MCP aplikace, jednou ji schvalte a asistent může pracovat s produkty a výlohami."
 translationKey: "connect-ai-assistant"
-lastUpdated: "2026-11-03"
+lastUpdated: "2026-12-25"
 draft: false
 ---
 {/* TODO(adrian): native review */}
@@ -62,7 +62,7 @@ Oprávnění zaškrtáváte při připojení. **Zobrazit váš obchod** je vždy
 | Zobrazit váš obchod | Produkty, výlohy, slevy, recenze, údaje o prodeji a vaše oznámení |
 | Zobrazit objednávky | Objednávky včetně jmen, e-mailů a doručovacích adres kupujících |
 | Upravovat produkty | Vytvářet a měnit produkty, jejich zásoby a fotky |
-| Upravovat výlohy | Navrhovat výlohy, produktové stránky a pokladnu a nastavovat dopravní podmínky |
+| Upravovat výlohy | Navrhovat výlohy, produktové stránky a pokladnu, přidávat vlastní kód a nastavovat dopravní podmínky |
 | Spravovat slevy | Spouštět a ukončovat akce a vytvářet slevové kódy |
 | Moderovat recenze | Skrývat, zobrazovat a zveřejňovat recenze |
 | Odesílat objednávky | Označit objednávky jako odeslané, což kupujícímu pošle e-mail |
@@ -92,10 +92,17 @@ Několik požadavků, které fungují s výchozími oprávněními:
 
 - „Které moje produkty nemají fotku?“
 - „Dej moje tři nejnovější produkty do výlohy a první z nich zvětši na dvojnásobek.“
+- „Přidej na začátek mé výlohy blok vlastního kódu s pomalu padajícím sněhem v mých barvách.“
 - „Nastav dobu odeslání na: Odesíláme do 2 pracovních dnů.“
 - „Kolik lidí za posledních 30 dní vidělo moje produktové stránky?“
 
 Než budete sdílet odkazy, zkontrolujte v panelu, co změnil.
+
+## Může mi do výlohy napsat vlastní kód?
+
+Ano, s oprávněním **Upravovat výlohy**. Umí přidat blok [vlastního kódu](/cs/produkty-a-vylohy/vlastni-kod) a později kód měnit, se stejnými limity jako vy: 6 bloků a 40 000 znaků v jedné výloze.
+
+Na obrázku náhledu, který asistent dostane, zůstane vlastní kód prázdný, takže nevidí, co vytvořil. Otevřete výlohu v editoru, vyberte blok, klikněte na **Spustit** a zkontrolujte ho sami.
 
 ## Mění něco dvoufázové ověření?
 
