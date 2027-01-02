@@ -18,20 +18,18 @@ const CRAWLERS = [
 
 /**
  * contentsignals.org: search results, AI answers that quote and link the docs
- * (ai-input), but no model training, matching the zone's Cloudflare policy.
+ * (ai-input) and model training are all allowed, matching the zone's Cloudflare policy.
  * A crawler reads only the group that names it, so every group repeats it.
  */
-const CONTENT_SIGNAL = "Content-Signal: search=yes,ai-input=yes,ai-train=no";
+const CONTENT_SIGNAL = "Content-Signal: search=yes,ai-input=yes,ai-train=yes";
 
 export function GET() {
   const body = [
     "# SquareShare Docs: every crawler, including AI crawlers, may read every page.",
     "# Draft pages carry <meta name=\"robots\" content=\"noindex\"> instead of a Disallow line.",
-    "# AI answers may use the docs (ai-input=yes); training may not (ai-train=no).",
+    "# AI answers may use the docs (ai-input=yes), and so may model training.",
     "#",
-    "# Cloudflare already allows AI search and agent crawlers on this zone. AI training",
-    "# crawlers (GPTBot, ClaudeBot) are blocked zone-wide in Cloudflare, so their Allow",
-    "# lines here have no effect unless that changes.",
+    "# Cloudflare allows AI search, agent and training crawlers on this zone.",
     "",
     ...CRAWLERS.flatMap((agent) => [`User-agent: ${agent}`, CONTENT_SIGNAL, "Allow: /", ""]),
     "User-agent: *",

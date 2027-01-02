@@ -105,7 +105,7 @@ Graph tags and JSON-LD. It is read when the site is built.
 | Path | Contents |
 | --- | --- |
 | `/sitemap.xml` | Published pages only, `lastmod` from frontmatter, hreflang alternates. |
-| `/robots.txt` | Everything allowed, AI crawlers named, a `Content-Signal` line in every group (search and AI answers yes, training no), sitemap reference. Cloudflare prepends its own managed block in production. |
+| `/robots.txt` | Everything allowed, AI crawlers named, a `Content-Signal` line in every group (search, AI answers and training all yes), sitemap reference. Cloudflare prepends its own managed block in production. |
 | `/llms.txt` | Site summary and links to each language's index. |
 | `/en/llms.txt`, `/cs/llms.txt` | Published pages, linking their `.md` versions. |
 | `/en/llms-full.txt`, `/cs/llms-full.txt` | Every published page in full. |
